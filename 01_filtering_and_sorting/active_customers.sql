@@ -152,6 +152,61 @@ select
 from customers
 group by country
 
+/* Find the average score for each country
+   considering only customers with a score not equal to 0
+   and return only those countries with an average score greater than 430 */
+
+SELECT 
+	country,
+	AVG(score)::INT AS avg_score
+FROM customers
+WHERE score !=0
+GROUP BY country
+HAVING AVG(score) > 430
+
+/* Find the average score for each country
+   and return only those countries with an average score greater than 430 */
+
+SELECT 
+	country,
+	AVG(score)::INT as avg_score
+FROM customers
+GROUP BY country
+HAVING AVG(score) >430
+
+/* ==============================================================================
+   DISTINCT
+=============================================================================== */
+-- Return Unique list of all countries
+SELECT DISTINCT country
+FROM customers
 
 
+/* ==============================================================================
+   TOP
+=============================================================================== */
+-- Retrieve only 3 Customers
+SELECT *
+FROM customers
+LIMIT 3
 
+
+-- Retrieve the Top 3 Customers with the Highest Scores
+
+SELECT * 
+FROM customers
+ORDER BY score DESC
+LIMIT 3
+
+-- Retrieve the Lowest 2 Customers based on the score
+
+SELECT * 
+FROM customers
+ORDER BY score ASC
+LIMIT 2
+
+-- Get the Two Most Recent Orders
+SELECT *
+FROM orders
+ORDER BY order_date DESC
+LIMIT 2

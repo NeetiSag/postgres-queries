@@ -6,4 +6,4 @@
 
 DROP TABLE persons
 
-select * from persons
+

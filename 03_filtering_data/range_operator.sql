@@ -9,6 +9,6 @@ FROM customers
 WHERE score BETWEEN 100 AND 500
 
 -- Alternative method (Equivalent to BETWEEN)
-SELECT *
+ SELECT *
 FROM customers
 WHERE score >= 100 AND score <= 500

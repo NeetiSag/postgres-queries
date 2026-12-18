@@ -153,3 +153,21 @@ WHERE customerid NOT IN
 					WHERE country ='Germany'
 					)
 
+/* ==============================================================================
+   SUBQUERY | ANY OPERATOR
+===============================================================================*/
+
+/* TASK 9:
+   Find female employees whose salaries are greater than the salaries of any male employees.
+*/
+
+SELECT
+	employeeid,
+	firstname,
+	salary
+FROM sales.employees 
+WHERE gender = 'F'
+AND salary > ANY (SELECT salary FROM sales.employees WHERE gender = 'M')
+
+	
+
